@@ -1,0 +1,49 @@
+{
+  "name": "lyric-wallpaper",
+  "version": "2.0.0",
+  "description": "Live lyrics wallpaper that follows your music",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "release": "electron-builder --win nsis --publish always"
+  },
+  "dependencies": {
+    "electron-as-wallpaper": "^3.0.0",
+    "electron-updater": "^6.3.0"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "author": "you",
+  "build": {
+    "appId": "com.local.lyricwallpaper",
+    "productName": "Lyric Wallpaper",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "nowplaying.ps1",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "nowplaying.ps1"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "aryancodesit",
+        "repo": "lyric-wallpaper"
+      }
+    ]
+  }
+}
